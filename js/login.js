@@ -7,7 +7,7 @@ document.getElementById('loginForm').addEventListener('submit', function (event)
     fetch(`${API_BASE_URL}/api/auth/login`, {
         method: 'POST',
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({ email: email, password: password })

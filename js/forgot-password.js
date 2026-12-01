@@ -10,7 +10,7 @@ const email = document.getElementById('email').value
 fetch(`${API_BASE_URL}/api/auth/forgot-password/${email}`,{
     method:'POST',
     headers:{
-        'X-API-KEY':API_KEY
+        'X-STEP-KEY':API_KEY
     }
 })
 .then(function(response){

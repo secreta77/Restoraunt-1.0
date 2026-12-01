@@ -15,7 +15,7 @@ function refreshAccessToken() {
     fetch(`${API_BASE_URL}/api/auth/refresh-access-token/${refreshToken}`, {
         method: 'POST',
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -40,7 +40,7 @@ const accessToken = localStorage.getItem('accessToken')
 if (accessToken) {
     fetch(`${API_BASE_URL}/api/users/me`, {
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Authorization': `Bearer ${accessToken}`
         }
     })
@@ -122,7 +122,7 @@ function updateCart() {
 
     fetch(`${API_BASE_URL}/api/cart`, {
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Authorization': `Bearer ${accessToken}`
 
         }

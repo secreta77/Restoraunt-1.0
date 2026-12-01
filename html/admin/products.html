@@ -40,7 +40,6 @@
                         <th>Name</th>
                         <th>Price</th>
                         <th>Rating</th>
-                        <th>Vegetarian</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -117,6 +116,17 @@
             </div>
         </form>
     </aside>
+
+    <div class="modal-backdrop" id="deleteModalBackdrop" hidden>
+        <div class="modal">
+            <h3>Delete product?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="deleteCancelBtn" type="button">Cancel</button>
+                <button class="btn-danger" id="deleteConfirmBtn" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
 
     <script src="../../js/config.js"></script>
     <script src="../../js/admin-protect.js"></script>

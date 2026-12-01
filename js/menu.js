@@ -62,7 +62,7 @@ function loadpage() {
 
     fetch(`${API_BASE_URL}/api/products/filter?${params.toString()}`, {
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -116,7 +116,7 @@ document.getElementById('maxPriceRange').value = 500
 function loadCategories() {
     fetch(`${API_BASE_URL}/api/categories`, {
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -170,7 +170,7 @@ document.getElementById('menuGrid').addEventListener('click',function(event){
     fetch(`${API_BASE_URL}/api/cart/add-to-cart`,{
         method:'POST',
         headers:{
-            'X-API-KEY':API_KEY,
+            'X-STEP-KEY':API_KEY,
             'Authorization':`Bearer ${accessToken}`,
             'Content-type':'application/json'
 

@@ -11,6 +11,8 @@ const productPanel = document.getElementById('productPanel')
 const productPanelBackdrop = document.getElementById('productPanelBackdrop')
 const productForm = document.getElementById('productForm')
 const productCategorySelect = document.getElementById('productCategory')
+const deleteModalBackdrop = document.getElementById('deleteModalBackdrop')
+let idToDelete = null
 
 function accessToken() {
     return localStorage.getItem('accessToken')
@@ -19,7 +21,7 @@ function accessToken() {
 function loadCategories() {
     return fetch(`${API_BASE_URL}/api/categories`, {
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -37,7 +39,7 @@ function loadProducts() {
 
     fetch(`${API_BASE_URL}/api/products/filter?Take=${PRODUCTS_PER_PAGE}&Page=${currentPage}`, {
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -133,7 +135,7 @@ productsTableBody.addEventListener('click', function (event) {
 
         fetch(`${API_BASE_URL}/api/products/${id}`, {
             headers: {
-                'X-API-KEY': API_KEY
+                'X-STEP-KEY': API_KEY
             }
         })
             .then(function (response) {
@@ -148,7 +150,7 @@ productsTableBody.addEventListener('click', function (event) {
                 document.getElementById('productCategory').value = product.categoryId
                 document.getElementById('productPrice').value = product.price
                 document.getElementById('productSpiciness').value = product.spiciness
-                document.getElementById('productVegetarian').checked = product.vegetarian
+                document.getElementById('productVegetarian').checked = product.vegeterian
                 document.getElementById('productImage').value = product.image
                 document.getElementById('productMethod').value = product.method
                 document.getElementById('productIngredients').value = (product.ingredients || []).join('\n')
@@ -158,32 +160,8 @@ productsTableBody.addEventListener('click', function (event) {
     }
 
     if (deleteBtn) {
-        const id = deleteBtn.dataset.id
-
-        if (!confirm('Delete this product?')) {
-            return
-        }
-
-        fetch(`${API_BASE_URL}/api/products/${id}`, {
-            method: 'DELETE',
-            headers: {
-                'X-API-KEY': API_KEY,
-                'Authorization': `Bearer ${accessToken()}`
-            }
-        })
-            .then(function (response) {
-                return response.json().then(function (result) {
-                    return { ok: response.ok, result: result }
-                })
-            })
-            .then(function (outcome) {
-                if (outcome.ok) {
-                    showToast('Product deleted', 'The product was removed.')
-                    loadProducts()
-                } else {
-                    showToast('Could not delete', outcome.result.detail || 'Something went wrong.')
-                }
-            })
+        idToDelete = deleteBtn.dataset.id
+        deleteModalBackdrop.hidden = false
     }
 })
 
@@ -216,25 +194,24 @@ productForm.addEventListener('submit', function (event) {
     fetch(url, {
         method: method,
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${accessToken()}`
         },
         body: JSON.stringify(payload)
     })
-        .then(function (response) {
-            return response.json().then(function (result) {
-                return { ok: response.ok, result: result }
-            })
-        })
+        .then(readResponse)
         .then(function (outcome) {
             if (outcome.ok) {
                 showToast(isEdit ? 'Product updated' : 'Product created', 'Saved successfully.')
                 setPanelOpen(false)
                 loadProducts()
             } else {
-                showToast('Could not save', outcome.result.detail || 'Something went wrong.')
+                showToast('Could not save', errorMessage(outcome))
             }
+        })
+        .catch(function () {
+            showToast('Could not save', 'Network error, please try again.')
         })
 })
 
@@ -242,6 +219,44 @@ document.getElementById('logoutBtn').addEventListener('click', function () {
     localStorage.removeItem('accessToken')
     localStorage.removeItem('refreshToken')
     window.location.href = '../../index.html'
+})
+
+document.getElementById('deleteCancelBtn').addEventListener('click', function () {
+    idToDelete = null
+    deleteModalBackdrop.hidden = true
+})
+
+deleteModalBackdrop.addEventListener('click', function (event) {
+    if (event.target === deleteModalBackdrop) {
+        idToDelete = null
+        deleteModalBackdrop.hidden = true
+    }
+})
+
+document.getElementById('deleteConfirmBtn').addEventListener('click', function () {
+    const id = idToDelete
+    idToDelete = null
+    deleteModalBackdrop.hidden = true
+
+    fetch(`${API_BASE_URL}/api/products/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-STEP-KEY': API_KEY,
+            'Authorization': `Bearer ${accessToken()}`
+        }
+    })
+        .then(readResponse)
+        .then(function (outcome) {
+            if (outcome.ok) {
+                showToast('Product deleted', 'The product was removed.')
+                loadProducts()
+            } else {
+                showToast('Could not delete', errorMessage(outcome))
+            }
+        })
+        .catch(function () {
+            showToast('Could not delete', 'Network error, please try again.')
+        })
 })
 
 loadCategories().then(loadProducts)

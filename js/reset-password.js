@@ -20,7 +20,7 @@ if(password!==confirmPassword){
 fetch(`${API_BASE_URL}/api/auth/reset-password`,{
     method:'PUT',
     headers:{
-        'X-API-KEY':API_KEY,
+        'X-STEP-KEY':API_KEY,
         'Content-type':'application/json'
     },
     body: JSON.stringify({ token: token, newPassword: password })

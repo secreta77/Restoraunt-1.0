@@ -170,7 +170,7 @@ body.admin-mode {
   border-radius: 3rem;
 }
 .btn-primary:hover {
-  background-color: rgb(100%, 34.8811492914%, 11.1215686275%);
+  background-color: rgb(255, 88.9469306931, 28.36);
 }
 
 .hero {
@@ -236,7 +236,8 @@ body.admin-mode {
 .popular-dishes .dish-card img {
   width: 100%;
   height: 26rem;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .popular-dishes .dish-card h3 {
   font-size: 2rem;
@@ -282,7 +283,8 @@ body.admin-mode {
   width: 100%;
   height: 40rem;
   border-radius: 0.8rem;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .story .story-container .right-side {
   max-width: 65rem;
@@ -512,6 +514,4 @@ body.admin-mode {
   .footer .footer-container {
     grid-template-columns: 1fr;
   }
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */

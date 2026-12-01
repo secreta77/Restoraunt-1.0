@@ -9,7 +9,7 @@ if (!adminAccessToken) {
 function checkAdminAccess(token) {
     fetch(`${API_BASE_URL}/api/users/me`, {
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Authorization': `Bearer ${token}`
         }
     })
@@ -43,7 +43,7 @@ function refreshAndRetry() {
     return fetch(`${API_BASE_URL}/api/auth/refresh-access-token/${refreshToken}`, {
         method: 'POST',
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -60,7 +60,7 @@ function refreshAndRetry() {
 
             return fetch(`${API_BASE_URL}/api/users/me`, {
                 headers: {
-                    'X-API-KEY': API_KEY,
+                    'X-STEP-KEY': API_KEY,
                     'Authorization': `Bearer ${result.data.accessToken}`
                 }
             }).then(function (response) {

@@ -1,10 +1,32 @@
 const API_BASE_URL = 'https://restaurantapi.stepacademy.ge';
 const API_KEY = 'f887274c-e7f2-4235-924f-a98e24c2b577';
 const ADMIN_EMAIL = 'giorgiqoqashvili422@gmail.com'
-const ANTHROPIC_API_KEY = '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'
+const CHAT_PROXY_URL = 'https://foodie-chat.secreta77.workers.dev'
 
 
 
+
+function readResponse(response) {
+    return response.text().then(function (text) {
+        let result
+
+        try {
+            result = JSON.parse(text)
+        } catch (err) {
+            result = { detail: text }
+        }
+
+        return { ok: response.ok, status: response.status, result: result }
+    })
+}
+
+function errorMessage(outcome) {
+    const result = outcome.result || {}
+    return result.detail
+        || result.title
+        || (result.error && result.error.message)
+        || 'Request failed (' + outcome.status + ')'
+}
 
 function showToast(title, message) {
     const toast = document.createElement('div');

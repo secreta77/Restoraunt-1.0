@@ -1,7 +1,7 @@
 .cart-page {
   max-width: 128rem;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.2rem, 4vw, 2rem);
 }
 
 .cart-layout {
@@ -15,7 +15,7 @@
   min-width: 0;
 }
 .cart-items h1 {
-  font-size: 3.2rem;
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
   font-weight: 700;
 }
 .cart-items .results-count {
@@ -27,18 +27,18 @@
 .cart-item {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.6rem;
-  padding: 1.6rem;
+  padding: clamp(1.2rem, 3vw, 1.6rem);
   border: 1px solid #eee;
   border-radius: 1.2rem;
   margin-bottom: 1.6rem;
   position: relative;
 }
 .cart-item img {
-  width: 8rem;
-  height: 8rem;
-  -o-object-fit: cover;
-     object-fit: cover;
+  width: clamp(7rem, 18vw, 10rem);
+  height: clamp(7rem, 18vw, 10rem);
+  object-fit: cover;
   border-radius: 0.8rem;
   flex-shrink: 0;
 }
@@ -49,6 +49,7 @@
 .cart-item .cart-item-info h3 {
   font-size: 1.6rem;
   font-weight: 600;
+  padding-right: 2.4rem;
 }
 .cart-item .cart-item-info p {
   font-size: 1.3rem;
@@ -105,7 +106,7 @@
   flex: 0 0 32rem;
   border: 1px solid #eee;
   border-radius: 1.2rem;
-  padding: 2.4rem;
+  padding: clamp(1.6rem, 4vw, 2.4rem);
 }
 .order-summary h2 {
   font-size: 1.8rem;
@@ -142,7 +143,7 @@
   cursor: pointer;
 }
 .btn-checkout:hover {
-  background-color: rgb(147.3569620253, 48.8430379747, 48.8430379747);
+  background-color: rgb(57.7870439315%, 19.1541325391%, 19.1541325391%);
 }
 
 .modal-backdrop {
@@ -207,28 +208,31 @@
     flex: 1;
     width: 100%;
   }
+}
+@media (max-width: 590px) {
   .cart-item {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: clamp(7rem, 22vw, 9rem) 1fr;
+    gap: 1.2rem;
   }
   .cart-item img {
-    order: 0;
     width: 100%;
     height: auto;
-  }
-  .cart-item .cart-item-remove {
-    order: 1;
-    position: static;
-    align-self: flex-end;
-    margin-top: 0.8rem;
-  }
-  .cart-item .cart-item-info {
-    order: 2;
+    aspect-ratio: 1;
   }
   .cart-item .cart-item-price {
-    order: 3;
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
     text-align: left;
     margin-left: 0;
-    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #eee;
   }
-}/*# sourceMappingURL=cart.css.map */
+  .cart-item .cart-item-price .price-total {
+    margin-top: 0;
+  }
+}
+
+/*# sourceMappingURL=cart.css.map */

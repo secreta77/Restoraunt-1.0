@@ -2,7 +2,7 @@ const dishGrid = document.getElementById('dishGrid')
 
 fetch(`https://restaurantapi.stepacademy.ge/api/products?Take=50&Page=1
 `,{
-    headers: { 'X-API-KEY': API_KEY },
+    headers: { 'X-STEP-KEY': API_KEY },
      'Content-Type': 'application/json'
 
 })
@@ -54,7 +54,7 @@ dishGrid.addEventListener('click',function(event){
   fetch(`${API_BASE_URL}/api/cart/add-to-cart`,{
     method:'POST',
     headers:{
-      'X-API-KEY':API_KEY,
+      'X-STEP-KEY':API_KEY,
       'Content-type':'application/json',
       'Authorization':`Bearer ${accessToken}`
     },

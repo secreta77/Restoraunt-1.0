@@ -46,7 +46,7 @@ tabButtons.forEach(function (button) {
 
 fetch(`${API_BASE_URL}/api/users/profile`,{
     headers:{
-        'X-API-KEY':API_KEY,
+        'X-STEP-KEY':API_KEY,
          'Authorization': `Bearer ${accessToken}`
     }
 
@@ -97,7 +97,7 @@ document.getElementById('personalForm').addEventListener('submit',function(event
     fetch(`${API_BASE_URL}/api/users/edit`,{
         method:'PUT',
         headers:{
-            'X-API-KEY':API_KEY,
+            'X-STEP-KEY':API_KEY,
              'Authorization': `Bearer ${accessToken}`,
              'Content-type':'application/json'
         },
@@ -175,7 +175,7 @@ if(newPassword!==confirmPassword){
 fetch(`${API_BASE_URL}/api/users/change-password`,{
     method:'PUT',
     headers:{
-        'X-API-KEY':API_KEY,
+        'X-STEP-KEY':API_KEY,
         'Content-type':'application/json',
         'Authorization':`Bearer ${accessToken}`
     },
@@ -217,7 +217,7 @@ document.getElementById('confirmDeleteBtn').addEventListener('click',function(){
     fetch(`${API_BASE_URL}/api/users/delete`,{
         method:'DELETE',
         headers:{
-            'X-API-KEY':API_KEY,
+            'X-STEP-KEY':API_KEY,
             'Authorization':`Bearer ${accessToken}`
         }
     })

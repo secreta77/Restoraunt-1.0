@@ -1,7 +1,5 @@
 (function () {
 
-    const ANTHROPIC_API_KEY = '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'
-
 
     const CLAUDE_MODEL = 'claude-haiku-4-5'
 
@@ -107,8 +105,13 @@ Today's date is ${today}.
 
     const CHAT_STORAGE_KEY = 'foodieChatHistory'
 
+    let chatStorage = sessionStorage
+    let chatStorageKey = CHAT_STORAGE_KEY + ':guest'
+
     function saveConversation() {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(conversation))
+        try {
+            chatStorage.setItem(chatStorageKey, JSON.stringify(conversation))
+        } catch (err) { }
     }
 
     let refreshPromise = null
@@ -123,7 +126,7 @@ Today's date is ${today}.
 
                 const response = await fetch(`${API_BASE_URL}/api/auth/refresh-access-token/${refreshToken}`, {
                     method: 'POST',
-                    headers: { 'X-API-KEY': API_KEY }
+                    headers: { 'X-STEP-KEY': API_KEY }
                 })
                 if (!response.ok) {
                     return null
@@ -143,7 +146,7 @@ Today's date is ${today}.
     }
 
     async function callRestaurantApi(path, { method = 'GET', accessToken, body } = {}) {
-        const headers = { 'X-API-KEY': API_KEY }
+        const headers = { 'X-STEP-KEY': API_KEY }
         if (accessToken) {
             headers['Authorization'] = `Bearer ${accessToken}`
         }
@@ -319,6 +322,9 @@ Today's date is ${today}.
 
     toggleBtn.addEventListener('click', function () {
         panel.hidden = !panel.hidden
+        if (!panel.hidden) {
+            scrollToBottom()
+        }
     })
 
     closeBtn.addEventListener('click', function () {
@@ -333,27 +339,53 @@ Today's date is ${today}.
         messagesEl.scrollTop = messagesEl.scrollHeight
     }
 
-    try {
-        const saved = localStorage.getItem(CHAT_STORAGE_KEY)
-        if (saved) {
-            conversation = JSON.parse(saved)
-            conversation.forEach(function (message) {
-                if (typeof message.content === 'string') {
-                    addMessageToUI(message.role, message.content)
-                }
-            })
-        }
-    } catch (err) {
-        conversation = []
+    function scrollToBottom() {
+        messagesEl.scrollTop = messagesEl.scrollHeight
     }
 
+    async function initChatHistory() {
+        isSending = true
+        localStorage.removeItem(CHAT_STORAGE_KEY)
+
+        const token = localStorage.getItem('accessToken')
+
+        if (token) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/me`, {
+                    headers: { 'X-STEP-KEY': API_KEY, 'Authorization': `Bearer ${token}` }
+                })
+                if (response.ok) {
+                    const result = await response.json()
+                    chatStorageKey = CHAT_STORAGE_KEY + ':' + result.data.email.toLowerCase()
+                    chatStorage = localStorage
+                }
+            } catch (err) { }
+        }
+
+        try {
+            const saved = chatStorage.getItem(chatStorageKey)
+            if (saved) {
+                conversation = JSON.parse(saved)
+                conversation.forEach(function (message) {
+                    if (typeof message.content === 'string') {
+                        addMessageToUI(message.role, message.content)
+                    }
+                })
+                scrollToBottom()
+            }
+        } catch (err) {
+            conversation = []
+        }
+
+        isSending = false
+    }
+
+    initChatHistory()
+
     async function askClaude(messages) {
-        const response = await fetch('https://api.anthropic.com/v1/messages', {
+        const response = await fetch(CHAT_PROXY_URL, {
             method: 'POST',
             headers: {
-                'anthropic-dangerous-direct-browser-access': 'true',
-                'x-api-key': ANTHROPIC_API_KEY,
-                'anthropic-version': '2023-06-01',
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({

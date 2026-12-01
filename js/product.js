@@ -5,7 +5,7 @@ let quantity = 1
 
 fetch(`${API_BASE_URL}/api/products/${productId}`,{
     headers:{
-        'X-API-KEY':API_KEY
+        'X-STEP-KEY':API_KEY
     }
 })
 .then(function(response){
@@ -78,7 +78,7 @@ document.getElementById('addToCartBtn').addEventListener('click',function(){
 fetch(`${API_BASE_URL}/api/cart/add-to-cart`,{
     method:"POST",
     headers:{
-        'X-API-KEY':API_KEY,
+        'X-STEP-KEY':API_KEY,
         'Content-type':'application/json',
         'Authorization':`Bearer ${accessToken}`
     },
@@ -112,7 +112,7 @@ fetch(`${API_BASE_URL}/api/cart/add-to-cart`,{
 
 fetch(`${API_BASE_URL}/api/products?Take=50&Page=1`,{
     headers:{
-        'X-API-KEY':API_KEY
+        'X-STEP-KEY':API_KEY
     }
 })
     .then(function(response){
@@ -160,7 +160,7 @@ document.getElementById('relatedGrid').addEventListener('click', function(event)
     fetch(`${API_BASE_URL}/api/cart/add-to-cart`,{
         method:'POST',
         headers:{
-            'X-API-KEY':API_KEY,
+            'X-STEP-KEY':API_KEY,
             'Authorization':`Bearer ${accessToken}`,
             'Content-type':'application/json'
         },

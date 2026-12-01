@@ -2,6 +2,8 @@ const categoriesTableBody = document.getElementById('categoriesTableBody')
 const categoryPanel = document.getElementById('categoryPanel')
 const categoryPanelBackdrop = document.getElementById('categoryPanelBackdrop')
 const categoryForm = document.getElementById('categoryForm')
+const deleteModalBackdrop = document.getElementById('deleteModalBackdrop')
+let idToDelete = null
 
 function accessToken() {
     return localStorage.getItem('accessToken')
@@ -10,7 +12,7 @@ function accessToken() {
 function loadCategories() {
     fetch(`${API_BASE_URL}/api/categories`, {
         headers: {
-            'X-API-KEY': API_KEY
+            'X-STEP-KEY': API_KEY
         }
     })
         .then(function (response) {
@@ -80,32 +82,8 @@ categoriesTableBody.addEventListener('click', function (event) {
     }
 
     if (deleteBtn) {
-        const id = deleteBtn.dataset.id
-
-        if (!confirm('Delete this category?')) {
-            return
-        }
-
-        fetch(`${API_BASE_URL}/api/categories/${id}`, {
-            method: 'DELETE',
-            headers: {
-                'X-API-KEY': API_KEY,
-                'Authorization': `Bearer ${accessToken()}`
-            }
-        })
-            .then(function (response) {
-                return response.json().then(function (result) {
-                    return { ok: response.ok, result: result }
-                })
-            })
-            .then(function (outcome) {
-                if (outcome.ok) {
-                    showToast('Category deleted', 'The category was removed.')
-                    loadCategories()
-                } else {
-                    showToast('Could not delete', outcome.result.detail || 'Something went wrong.')
-                }
-            })
+        idToDelete = deleteBtn.dataset.id
+        deleteModalBackdrop.hidden = false
     }
 })
 
@@ -122,25 +100,24 @@ categoryForm.addEventListener('submit', function (event) {
     fetch(url, {
         method: method,
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${accessToken()}`
         },
         body: JSON.stringify(payload)
     })
-        .then(function (response) {
-            return response.json().then(function (result) {
-                return { ok: response.ok, result: result }
-            })
-        })
+        .then(readResponse)
         .then(function (outcome) {
             if (outcome.ok) {
                 showToast(isEdit ? 'Category updated' : 'Category created', 'Saved successfully.')
                 setPanelOpen(false)
                 loadCategories()
             } else {
-                showToast('Could not save', outcome.result.detail || 'Something went wrong.')
+                showToast('Could not save', errorMessage(outcome))
             }
+        })
+        .catch(function () {
+            showToast('Could not save', 'Network error, please try again.')
         })
 })
 
@@ -148,6 +125,44 @@ document.getElementById('logoutBtn').addEventListener('click', function () {
     localStorage.removeItem('accessToken')
     localStorage.removeItem('refreshToken')
     window.location.href = '../../index.html'
+})
+
+document.getElementById('deleteCancelBtn').addEventListener('click', function () {
+    idToDelete = null
+    deleteModalBackdrop.hidden = true
+})
+
+deleteModalBackdrop.addEventListener('click', function (event) {
+    if (event.target === deleteModalBackdrop) {
+        idToDelete = null
+        deleteModalBackdrop.hidden = true
+    }
+})
+
+document.getElementById('deleteConfirmBtn').addEventListener('click', function () {
+    const id = idToDelete
+    idToDelete = null
+    deleteModalBackdrop.hidden = true
+
+    fetch(`${API_BASE_URL}/api/categories/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-STEP-KEY': API_KEY,
+            'Authorization': `Bearer ${accessToken()}`
+        }
+    })
+        .then(readResponse)
+        .then(function (outcome) {
+            if (outcome.ok) {
+                showToast('Category deleted', 'The category was removed.')
+                loadCategories()
+            } else {
+                showToast('Could not delete', errorMessage(outcome))
+            }
+        })
+        .catch(function () {
+            showToast('Could not delete', 'Network error, please try again.')
+        })
 })
 
 loadCategories()

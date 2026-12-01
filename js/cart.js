@@ -19,7 +19,7 @@ let CartEmpty = 0
 function loadCart(){
     fetch(`${API_BASE_URL}/api/cart`,{
         headers:{
-            'X-API-KEY':API_KEY,
+            'X-STEP-KEY':API_KEY,
             'Authorization': `Bearer ${accessToken}`
         }
 
@@ -82,7 +82,7 @@ function editQuantity(itemId,quantity){
     fetch(`${API_BASE_URL}/api/cart/edit-quantity`,{
         method: 'PUT',
         headers:{
-        'X-API-KEY': API_KEY,
+        'X-STEP-KEY': API_KEY,
         'Authorization':`Bearer ${accessToken}`,
         'Content-Type':'application/json'
 
@@ -133,7 +133,7 @@ removeConfirmBtn.addEventListener('click', function () {
     fetch(`${API_BASE_URL}/api/cart/remove-from-cart/${itemIdToRemove}`, {
         method: 'DELETE',
         headers: {
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Authorization': `Bearer ${accessToken}`
         }
     }).then(function () {
@@ -154,7 +154,7 @@ checkoutBtn.addEventListener('click',function(){
     fetch(`${API_BASE_URL}/api/cart/checkout`, {
         method:'POST',
         headers:{
-            'X-API-KEY': API_KEY,
+            'X-STEP-KEY': API_KEY,
             'Authorization': `Bearer ${accessToken}`
         }
     })
